@@ -1,29 +1,16 @@
-# Bong-O-Rosh — Pure Bengal Sweets
+# Website Projects
 
-Brand website for **Bong-O-Rosh**, an authentic Bengali sweets shop bringing the sweets of Kolkata to Mumbai.
+Websites designed and developed by R.K. Prajapati. Each site lives in its own folder and is served by GitHub Pages.
 
-Originally designed and developed by R.K. Prajapati; rebuilt as a single static page from the original design.
+Live: https://rk-prajapati-37.github.io/website-projects/
 
-## Sections
+| Site | Folder | Live link |
+| --- | --- | --- |
+| Bong-O-Rosh | [`bong-o-rosh/`](bong-o-rosh/) | https://rk-prajapati-37.github.io/website-projects/bong-o-rosh/ |
 
-- Welcome and brand story
-- Specialty (Heritage, Tradition, Culture)
-- The History of Heavenly Taste
-- Menu (9 sweets)
-- Totto (wedding gifts) with photo slider
-- Drop a Message form (opens the visitor's email app)
-- Outlet menu cards (click to enlarge)
-- Contact: Koparkhairane and Powai outlets with map
+## Add a new site
 
-## Run locally
-
-No build step. Open `index.html` in a browser, or serve the folder:
-
-```
-npx serve .
-```
-
-## Files
-
-- `index.html` — the whole site (HTML, CSS and JS in one file)
-- `img/` — logos, photos and menu images
+1. Make a new folder with a short lowercase name, for example `my-new-site/`.
+2. Put the site's `index.html` and its images inside that folder. Use relative paths (`img/photo.jpg`), not paths starting with `/`.
+3. Add one entry to the `projects` list in the root `index.html`, and one row to the table above.
+4. Commit and push. The site goes live at `https://rk-prajapati-37.github.io/website-projects/my-new-site/` within a minute or two.

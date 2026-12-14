@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bong-O-Rosh | Pure Bengal Sweets in Mumbai</title>
+<meta name="description" content="Bong-O-Rosh: an authentic Bengali sweets collection bringing the love for sweets of Kolkata to Mumbai.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#4a171c; --maroon-2:#56222b; --red:#d6213a; --gold:#d4a46a;
+  --ink:#1f3a5f; --text:#6b6b6b; --bg-soft:#f7f7f7; --bg-grey:#eeeff2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Open Sans',sans-serif;color:var(--text);background:#fff;line-height:1.75}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Vollkorn',serif;font-weight:600;line-height:1.2}
+.container{width:min(1140px,92%);margin:0 auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--maroon);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+.nav .logo img{height:70px;width:auto}
+.nav ul{display:flex;list-style:none;align-items:center}
+.nav li+li{border-left:1px solid rgba(255,255,255,.45)}
+.nav li a{display:block;color:#fff;font-size:15px;padding:6px 16px;position:relative;transition:color .2s}
+.nav li a::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+.nav li a:hover,.nav li a.active{color:var(--red)}
+.nav li a.active::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:#fff;margin:6px 0}
+
+/* Section title */
+.title{text-align:center;margin-bottom:60px}
+.title h2{color:var(--red);font-size:44px}
+.title .rule{display:flex;align-items:center;gap:14px;margin-top:10px;color:var(--gold);font-size:14px}
+.title .rule::before,.title .rule::after{content:"";flex:1;height:1px;background:var(--red)}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 0 36px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--red)}
+.divider i{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #e8c99c,inset 0 0 0 5px var(--gold)}
+
+/* Hero */
+.hero{position:relative;height:min(78vh,640px);background:url(img/hero.jpg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08)}
+.hero-inner{position:relative;width:min(760px,90%)}
+.hero h1{color:var(--red);font-size:clamp(36px,5.5vw,60px);font-weight:700;text-shadow:0 2px 12px rgba(255,255,255,.35)}
+.hero .rule{display:flex;align-items:center;gap:12px;margin-top:22px;color:#111;font-size:15px}
+.hero .rule::before,.hero .rule::after{content:"";flex:1;height:1px;background:var(--red)}
+
+/* Split blocks */
+.split{padding:110px 0;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split h2{color:var(--red);font-size:42px}
+.split p{font-size:15px}
+.shape-bl{border-radius:16px 16px 16px 170px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.shape-br{border-radius:30px 30px 160px 30px;overflow:hidden}
+.split .media{justify-self:end;max-width:440px;width:100%}
+
+/* Specialty */
+.specialty{background:var(--bg-soft);padding:100px 0 120px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#f2f2f2;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:center;padding:72px 26px 30px;position:relative;margin-top:40px}
+.card .icon{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:80px;height:80px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.card .icon svg{width:40px;height:40px;fill:#fff}
+.card h3{color:var(--red);font-size:30px;margin-bottom:10px}
+.card p{font-size:14px;color:#333}
+
+/* Menu */
+.menu{background:var(--bg-soft);padding:100px 0 120px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;max-width:900px;margin:0 auto}
+.dish{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.07);display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 22px;align-items:center}
+.dish img{width:120px;height:auto;border-radius:50%/45%}
+.dish h3{color:var(--ink);font-size:22px}
+.dish .divider{margin:8px 0 12px}
+.dish p{font-family:'Vollkorn',serif;font-weight:600;color:var(--ink);font-size:15px;line-height:1.35;max-height:120px;overflow-y:auto;padding-right:10px}
+
+/* Totto */
+.totto .text{text-align:left}
+.totto h2{text-align:center}
+.totto .title{margin-bottom:20px}
+.totto .title h2{font-size:42px}
+.totto p{font-family:'Vollkorn',serif;font-weight:600;color:var(--ink);font-size:16px;line-height:1.4}
+.btn{display:inline-block;margin-top:44px;background:var(--maroon);color:#fff;font-size:14px;padding:12px 26px;border-radius:3px;transition:background .2s}
+.btn:hover{background:var(--red)}
+
+/* Outlets */
+.outlets{background:var(--bg-grey);padding:100px 0 120px}
+.outlet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.outlet-grid a{display:block;border-radius:10px;overflow:hidden;background:#2e161d;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .25s}
+.outlet-grid a:hover{transform:translateY(-6px)}
+.outlet-grid img{width:100%}
+
+/* Contact / locations */
+.contact{background:var(--bg-grey);padding-bottom:110px}
+.map{height:400px;width:100%;border:0;display:block}
+.locs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:-80px;position:relative}
+.loc{display:grid;grid-template-columns:1fr 1fr;background:var(--maroon);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.loc .photo{position:relative;min-height:230px;background-size:cover;background-position:center}
+.loc .photo svg{position:absolute;top:16px;right:20px;width:26px;fill:#fff}
+.loc .info{display:flex;flex-direction:column}
+.loc h3{color:var(--red);font-size:20px;padding:12px 20px;border-bottom:1px solid var(--gold)}
+.loc address{font-style:normal;font-size:14px;padding:12px 20px;flex:1}
+.loc .dir{display:block;color:var(--gold);font-size:14px;padding:14px 20px;border-top:1px solid var(--gold)}
+.loc .dir:hover{color:#fff}
+
+/* Footer */
+footer{background:#000;color:#fff;padding:60px 0 0}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:start;padding-bottom:50px}
+.foot img{width:240px}
+.foot h4{font-size:26px;margin-bottom:16px}
+.foot p{font-size:14px;line-height:1.75}
+.social{display:flex;gap:6px}
+.social a{width:34px;height:34px;border-radius:50%;background:var(--maroon);display:grid;place-items:center;transition:background .2s}
+.social a:hover{background:var(--red)}
+.social svg{width:16px;height:16px;fill:#fff}
+.copy{border-top:1px solid #777;text-align:center;font-size:14px;padding:18px 0 22px}
+.copy a{color:var(--gold)}
+.totop{position:fixed;right:18px;bottom:18px;width:38px;height:38px;border-radius:4px;background:#1d6fe0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+.totop svg{width:16px;fill:#fff}
+
+/* Slider */
+.slider{position:relative;aspect-ratio:445/565}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.slider img.on{opacity:1}
+/* Message form */
+.message{padding:90px 0 110px}
+.msgform{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.msgform .full{grid-column:1/-1}
+.msgform input,.msgform textarea{font:inherit;font-size:15px;padding:13px 16px;border:1px solid #d9d9d9;border-radius:4px;background:#fafafa;color:#333;width:100%}
+.msgform input:focus,.msgform textarea:focus{outline:0;border-color:var(--gold);background:#fff}
+.msgform .btn{margin-top:6px;border:0;cursor:pointer;justify-self:start;font:inherit;font-size:14px}
+.msgform.flash{animation:flash 1.2s}
+@keyframes flash{30%{box-shadow:0 0 0 6px rgba(212,164,106,.4);border-radius:8px}}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;padding:30px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:90vh;max-width:90vw;border-radius:6px}
+.lightbox button{position:absolute;top:16px;right:22px;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;line-height:1}
+
+/* Responsive */
+@media (max-width:960px){
+  .burger{display:block}
+  .nav ul{position:absolute;top:88px;left:0;right:0;flex-direction:column;background:var(--maroon);max-height:0;overflow:hidden;transition:max-height .3s}
+  .nav ul.open{max-height:420px}
+  .nav li{width:100%;text-align:center}
+  .nav li+li{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .nav li a{padding:14px}
+  .nav li a::after{display:none}
+  .split{grid-template-columns:1fr;gap:40px;padding:80px 0}
+  .split .media{justify-self:center}
+  .split.reverse .media{order:2}
+  .cards3,.outlet-grid{grid-template-columns:1fr;gap:50px}
+  .menu-grid,.locs{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .social{justify-content:center}
+}
+@media (max-width:520px){
+  .msgform{grid-template-columns:1fr}
+  .dish{grid-template-columns:1fr;text-align:center}
+  .dish img{margin:0 auto}
+  .loc{grid-template-columns:1fr}
+  .title h2,.split h2{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#welcome"><img src="img/logo-header.png" alt="Bong-O-Rosh, Pure Bengal"></a>
+    <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul>
+      <li><a href="#welcome" class="active">Welcome</a></li>
+      <li><a href="#specialty">Specialty</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#totto">Totto (Wedding Gifts)</a></li>
+      <li><a href="#outlets">Outlets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="welcome">
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Welcome to <span style="white-space:nowrap">Bong-O-Rosh</span></h1>
+      <div class="rule">The sweet love for Mishti</div>
+    </div>
+  </div>
+
+  <div class="container split">
+    <div>
+      <h2>Bong-O-Rosh</h2>
+      <div class="divider"><i></i></div>
+      <p>An authentic Bengali Sweets Collection created by passionate connoisseurs to bring the love for sweets of Kolkata to Mumbai. Bong-O-Rosh brings pure quality, heavenly taste and flavours in its collection. From Roshogolla to Roshmalai, it is a challenge to not fall in love with the taste of Bong-O-Rosh. Scroll below to find out the history, our collection of sweets and our outlets across Mumbai.</p>
+    </div>
+    <div class="media shape-bl"><img src="img/roshogolla-bowl.jpg" alt="Roshogolla in a clay bowl"></div>
+  </div>
+</section>
+
+<section id="specialty" class="specialty">
+  <div class="container">
+    <div class="title"><h2>Specialty</h2><div class="rule">The love for sweets of Kolkata to Mumbai</div></div>
+    <div class="cards3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l-1 2v2L5 11v11h5v-5a2 2 0 014 0v5h5V11l-6-5V4zM1 14l3-2v10H1zm22 0l-3-2v10h3z"/></svg></div>
+        <h3>Heritage</h3>
+        <p>We started our sweets to share the flavours we grew up with and bring our love for this Bengali tradition to the rest of the world. Every mishti we make is based on the same recipes our mothers, grandmothers, and generations of women before them used to make perfect artisanal Bengali sweets that will melt your heart.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 10h12v3H6zM3 14h18v2H3zM5 17h14v2H5z"/></svg></div>
+        <h3>Tradition</h3>
+        <p>In medieval Bengali literature, particularly the Mangal Kavyas, a body of narrative verses written mostly in praise of divinity from various grams of Bengal, are speckled with references to Bengali kitchens and studded with delectable descriptions of home-cooked sweets that testify to Bengal's penchant for sweets.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c2 2 3 4.5 3 7s-1 4-3 5c-2-1-3-2.5-3-5s1-5 3-7zM2 9c3 0 6 1.5 8 5-1 2-3 3-5 3-2.5 0-3.5-3-3-8zm20 0c.5 5-.5 8-3 8-2 0-4-1-5-3 2-3.5 5-5 8-5zM4 19h16c-2 2-5 2.5-8 2.5S6 21 4 19z"/></svg></div>
+        <h3>Culture</h3>
+        <p>The unique culture of Bengalis gives a special identity and uniqueness in sweet delicacies. The Bengalis boast a vibrant culture with a perfect blend of modernity and tradition. The Bengali sweets carte du jour is rich in milk, chhana, and the menu ends up with mishti and mishti doi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container split">
+  <div>
+    <h2>The History of Heavenly Taste</h2>
+    <div class="divider"><i></i></div>
+    <p>Bong-O-Rosh proudly associates itself with the history of Sweets of Bengal. The region, and specially Kolkata, has forever presented the best of deliciousness to visitors from around the world, with its sweet roshogollas and melting pantuas. Bong-O-Rosh stays true to the heritage and promises to bring forth the same taste and delight in its presentation.</p>
+  </div>
+  <div class="media shape-bl"><img src="img/br-emblem.jpg" alt="Bong-O-Rosh emblem"></div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="container">
+    <div class="title"><h2>The Menu</h2><div class="rule">The love for sweets of Kolkata to Mumbai</div></div>
+    <div class="menu-grid" id="dishes"></div>
+  </div>
+</section>
+
+<section id="totto">
+  <div class="container split totto">
+    <div class="text">
+      <div class="title"><h2>Totto</h2><div class="rule">(Wedding Gifts)</div></div>
+      <p>Totto are the famous wedding gifts that a Bengali family presents to its future family as a token of love. Bong-O-Rosh proudly partners in the celebrations of the Happy Couple. Our dedicated team curates and creates the best of sweet delights with the same flavour and taste that our traditional Bengali culture offers. Please drop a message mentioning &ldquo;Totto&rdquo;, and we shall get back to you very soon.</p>
+      <a class="btn" href="#message" data-topic="Totto">Call to Action</a>
+    </div>
+    <div class="media shape-br slider"><img src="img/totto-2.jpg" alt="Fish and shell shaped sandesh for a wedding Totto" class="on"><img src="img/totto.jpg" alt="Bengali sweets arranged for a wedding Totto"></div>
+  </div>
+</section>
+
+<section id="message" class="message">
+  <div class="container">
+    <div class="title"><h2>Drop a Message</h2><div class="rule">Orders, Totto and enquiries</div></div>
+    <form id="msgform" class="msgform">
+      <input name="name" placeholder="Your Name" required>
+      <input name="phone" type="tel" placeholder="Phone Number" required>
+      <input name="email" type="email" placeholder="Email Address" class="full">
+      <textarea name="msg" rows="5" placeholder="Your Message (mention &ldquo;Totto&rdquo; for wedding gifts)" class="full" required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<section id="outlets" class="outlets">
+  <div class="container">
+    <div class="title"><h2>Outlets</h2><div class="rule">The love for sweets of Kolkata</div></div>
+    <div class="outlet-grid">
+      <a href="img/outlet-1.png" class="lb"><img src="img/outlet-1.png" alt="Jolkhabar menu card"></a>
+      <a href="img/outlet-2.png" class="lb"><img src="img/outlet-2.png" alt="Chaat menu card"></a>
+      <a href="img/outlet-3.png" class="lb"><img src="img/outlet-3.png" alt="Sweets price list"></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <iframe class="map" title="Bong-O-Rosh outlets in Mumbai" loading="lazy"
+    src="https://maps.google.com/maps?q=Galleria%20Shopping%20Complex%20Hiranandani%20Gardens%20Powai&z=11&output=embed"></iframe>
+  <div class="container locs">
+    <div class="loc">
+      <div class="photo" style="background-image:url(img/koparkhairane.jpg)"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg></div>
+      <div class="info">
+        <h3>Koparkhairane</h3>
+        <address>Shop No 7, Kalash Udyan Bldng, Mahalakshmi CHS, Sector 11, Koparkhairane, Navi Mumbai, 400709</address>
+        <a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kalash%20Udyan%20Sector%2011%20Koparkhairane%20Navi%20Mumbai%20400709">Get Directions &gt;</a>
+      </div>
+    </div>
+    <div class="loc">
+      <div class="photo" style="background-image:url(img/powai.jpg)"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg></div>
+      <div class="info">
+        <h3>Powai</h3>
+        <address>Shop no 125, Galleria Shopping Complex, Central Avenue, Hiranandani Gardens, Powai, 400076</address>
+        <a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Galleria%20Shopping%20Complex%20Hiranandani%20Gardens%20Powai%20400076">Get Directions &gt;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <img src="img/logo-footer.png" alt="Bong-O-Rosh, Pure Bengal">
+    <div>
+      <h4>Contact Info</h4>
+      <p>Mumbai, India<br>Phone: <a href="tel:+919167929664">9167929664</a><br>Mobile: <a href="tel:+919920676864">9920676864</a><br>Email: <a href="mailto:connect@bongorosh.com">connect@bongorosh.com</a></p>
+    </div>
+    <div>
+      <p>Web: Official Brand Website of<br><strong>Bong-O-Rosh</strong></p>
+      <h4 style="margin-top:30px">Get Social</h4>
+      <div class="social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 5.5a9 9 0 01-2.6.7 4.5 4.5 0 002-2.5 9 9 0 01-2.9 1.1A4.5 4.5 0 0011.8 9 12.8 12.8 0 012.5 4.3a4.5 4.5 0 001.4 6 4.5 4.5 0 01-2-.6 4.5 4.5 0 003.6 4.5 4.5 4.5 0 01-2 .1 4.5 4.5 0 004.2 3.1A9 9 0 011 19.2 12.8 12.8 0 007.9 21c8.3 0 12.9-6.9 12.9-12.9v-.6A9 9 0 0023 5.5z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12 31 31 0 001 16.8a3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.75 15V9l5.75 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="container copy">&copy; Bongorosh | All Rights Reserved | Developed by <a href="https://rohitprajapati0307.github.io/Rohit-Prajapati-Portfolio/" target="_blank" rel="noopener">R.K. Prajapati</a></div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""><button aria-label="Close">&times;</button></div>
+<a href="#welcome" class="totop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 6l-8 8 1.4 1.4L12 8.8l6.6 6.6L20 14z"/></svg></a>
+
+<script>
+const dishes=[
+  ["Pantua","pantua","Pantua is a traditional Bengali sweet made of deep-fried balls of semolina, chhana, milk, ghee and sugar syrup."],
+  ["Rajbhog","rajbhog","Rajbhog is a traditional Bengali sweet made with paneer or chhana and flavoured with saffron and rose essence."],
+  ["Roshogolla","roshogolla","Roshogolla, or more popularly known as Rasgulla in North India, is the signature delicacy of Bong-O-Rosh, made of a paneer ball (curd cheese) cooked in syrup."],
+  ["Kheer Kadam","kheer-kadam","Kheer Kadam is an all time favourite made in saffron flavoured rasgulla, layered with soft mawa and coated with roasted paneer and coconut."],
+  ["Mishti Doi","mishti-doi","Mishti Doi is a fermented sweet curd made by thickening milk and is sweetened with jaggery. It differs from plain yogurt because of the technique of preparation. The mixture is placed in a traditional clay or earthen pot to keep it cool."],
+  ["Rosho Malai","roshomalai","Roshomalai, also known as Rasmalai, is made from powdered milk, all-purpose flour, baking powder and oil, which are kneaded to form a dough, moulded into balls, and dropped into simmering milk cream."],
+  ["Cocoa Sandesh","cocoa-sandesh","Sondesh (Sandesh) is a delicious Bengali sweet made using fresh chhana or paneer that is still moist. Palm jaggery or a mix of sugar is used in the making, topped with the signature cocoa blend to give the authentic taste of Sandesh."],
+  ["Kheer Chamcham","kheer-chamcham","The Kheer Chamcham, prepared from flat elliptical cheese balls sweetened with sugar, topped with a layer of mawa, garnished with pistachio and saffron, with rabadee (semi-liquid thickened milk) poured on it, is a scrumptious sweet dish."],
+  ["Shingara","shingara","The Bengali Shingara is all about potatoes, cauliflower and peanuts inside a spicy conical pastry, which will enhance your appetite with its exquisite taste."]
+];
+document.getElementById('dishes').innerHTML=dishes.map(([n,img,d])=>
+  `<article class="dish"><img src="img/${img}.png" alt="${n}"><div><h3>${n}</h3><div class="divider"><i></i></div><p>${d}</p></div></article>`).join('');
+
+const burger=document.querySelector('.burger'),menu=document.querySelector('.nav ul');
+burger.onclick=()=>menu.classList.toggle('open');
+const links=[...document.querySelectorAll('.nav li a')];
+links.forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const ids=links.map(a=>a.getAttribute('href').slice(1));
+const totop=document.querySelector('.totop');
+addEventListener('scroll',()=>{
+  let cur=ids[0];
+  for(const id of ids){const el=document.getElementById(id);if(el.getBoundingClientRect().top<=120)cur=id;}
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  totop.classList.toggle('show',scrollY>600);
+},{passive:true});
+
+// Totto slider
+const slides=document.querySelectorAll('.slider img');let si=0;
+setInterval(()=>{slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on');},4500);
+// Call to Action -> message box with Totto prefilled
+document.querySelector('[data-topic]').addEventListener('click',()=>{
+  const t=document.querySelector('#msgform textarea');
+  if(!t.value)t.value='Totto (Wedding Gifts) enquiry: ';
+  const f=document.getElementById('msgform');f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');
+  setTimeout(()=>t.focus({preventScroll:true}),600);
+});
+// Message form opens the visitor's email app with the details filled in
+document.getElementById('msgform').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body=`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email')}\n\n${d.get('msg')}`;
+  location.href='mailto:connect@bongorosh.com?subject='+encodeURIComponent('Website enquiry from '+d.get('name'))+'&body='+encodeURIComponent(body);
+});
+// Outlet menu lightbox
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('a.lb').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.classList.add('open');}));
+lb.addEventListener('click',e=>{if(e.target!==lb.querySelector('img'))lb.classList.remove('open');});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+</script>
+</body>
+</html>
