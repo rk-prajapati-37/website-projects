@@ -14,13 +14,15 @@ const NOTIFY_EMAIL = '';
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
+  // The website sends Title-case names (Name, Phone...); accept lower-case too.
+  const get = key => p[key] || p[key.toLowerCase()];
   const row = [
     new Date(),
-    clean_(p.name, 100),
-    clean_(p.phone, 30),
-    clean_(p.email, 120),
-    clean_(p.message, 2000),
-    clean_(p.page, 300),
+    clean_(get('Name'), 100),
+    clean_(get('Phone'), 30),
+    clean_(get('Email'), 120),
+    clean_(get('Message'), 2000),
+    clean_(get('Page'), 300),
   ];
 
   // Skip empty submissions (name and message are required on the website).
@@ -29,7 +31,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    getSheet_().appendRow(row);
+    getSheet_(clean_(p.e_gs_SheetName, 80) || SHEET_NAME).appendRow(row);
   } finally {
     lock.releaseLock();
   }
@@ -52,11 +54,11 @@ function doGet() {
   return ContentService.createTextOutput('Bong-O-Rosh form backend is running.');
 }
 
-function getSheet_() {
+function getSheet_(name) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(SHEET_NAME);
+  let sheet = ss.getSheetByName(name);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    sheet = ss.insertSheet(name);
     sheet.appendRow(['Time', 'Name', 'Phone', 'Email', 'Message', 'Page']);
     sheet.setFrozenRows(1);
     sheet.getRange('A1:F1').setFontWeight('bold');

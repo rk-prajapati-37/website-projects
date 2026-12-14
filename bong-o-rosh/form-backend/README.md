@@ -5,7 +5,19 @@ The website is static (GitHub Pages), so it has no server of its own. This Googl
 
 Until the steps below are done, the form opens the visitor's email app instead.
 
-## Setup (about 5 minutes)
+## Already have the "Elementor Pro Form webhook" sheet script?
+
+The website also works with that popular script, unchanged. It sends `e_gs_SheetName=Bong-O-Rosh Website`, so the
+script creates a **Bong-O-Rosh Website** tab in that spreadsheet and saves the messages there; other tabs are not
+touched, and its email notification still fires. It also sends `e_gs_order` so the columns come out as
+Date, Time, Name, Phone, Email, Message, Page.
+
+1. In that script: **Deploy → Manage deployments**, check the web app has *Who has access: Anyone*, copy its **Web app URL**.
+2. Paste it into `const FORM_ENDPOINT = '';` in `bong-o-rosh/index.html`, commit and push.
+
+The tab name can be changed with `FORM_SHEET` next to `FORM_ENDPOINT`.
+
+## Setup with this folder's script (about 5 minutes)
 
 1. Create a new Google Sheet, for example **Bong-O-Rosh Messages**.
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code and paste all of [`Code.gs`](Code.gs). Save.

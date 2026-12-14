@@ -649,18 +649,25 @@ document.querySelector('[data-topic]').addEventListener('click',()=>{
 });
 // Message form.
 // FORM_ENDPOINT = the Google Apps Script web app URL (ends in /exec); see form-backend/README.md.
-// With it set, every message is saved as a row in your Google Sheet. While it is empty,
-// the form falls back to opening the visitor's email app with the message filled in.
+// With it set, every message is saved as a row in the "FORM_SHEET" tab of the Google Sheet. While it is
+// empty, the form falls back to opening the visitor's email app with the message filled in.
 const FORM_ENDPOINT='';
+const FORM_SHEET='Bong-O-Rosh Website';
 const msgform=document.getElementById('msgform'),formStatus=document.getElementById('formStatus');
 function setFormStatus(text,kind){formStatus.textContent=text;formStatus.className='form-status full'+(kind?' '+kind:'');}
 msgform.addEventListener('submit',async e=>{
   e.preventDefault();const d=new FormData(msgform);
   if(d.get('website'))return; // hidden field only bots fill in
-  const data={name:d.get('name'),phone:d.get('phone'),email:d.get('email'),message:d.get('msg'),page:location.href};
+  const now=new Date(),ist={timeZone:'Asia/Kolkata'};
+  const data={
+    Date:now.toLocaleDateString('en-IN',ist),Time:now.toLocaleTimeString('en-IN',ist),
+    Name:d.get('name'),Phone:d.get('phone'),Email:d.get('email'),Message:d.get('msg'),Page:location.href,
+    // Read by the Elementor-style sheet webhook script: which tab to save in, column order, fields to leave out
+    e_gs_SheetName:FORM_SHEET,form_name:FORM_SHEET,e_gs_order:'Date,Time,Name,Phone,Email,Message,Page',e_gs_exclude:'form_name'
+  };
   if(!FORM_ENDPOINT){
-    const body=`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\n\n${data.message}`;
-    location.href='mailto:connect@bongorosh.com?subject='+encodeURIComponent('Website enquiry from '+data.name)+'&body='+encodeURIComponent(body);
+    const body=`Name: ${data.Name}\nPhone: ${data.Phone}\nEmail: ${data.Email}\n\n${data.Message}`;
+    location.href='mailto:connect@bongorosh.com?subject='+encodeURIComponent('Website enquiry from '+data.Name)+'&body='+encodeURIComponent(body);
     return;
   }
   const btn=msgform.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';setFormStatus('');
