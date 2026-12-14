@@ -6,6 +6,13 @@
 <title>Bong-O-Rosh | Pure Bengal Sweets in Mumbai</title>
 <meta name="description" content="Bong-O-Rosh: an authentic Bengali sweets collection bringing the love for sweets of Kolkata to Mumbai.">
 <link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#4a171c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bong-O-Rosh | Pure Bengal Sweets in Mumbai">
+<meta property="og:description" content="Authentic Bengali sweets, bringing the love for sweets of Kolkata to Mumbai.">
+<meta property="og:image" content="https://rk-prajapati-37.github.io/website-projects/bong-o-rosh/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -95,7 +102,7 @@ header{position:sticky;top:0;z-index:50;background:var(--maroon);box-shadow:0 2p
 .outlet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
 .outlet-grid a{display:block;border-radius:10px;overflow:hidden;background:#2e161d;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .25s}
 .outlet-grid a:hover{transform:translateY(-6px)}
-.outlet-grid img{width:100%}
+.outlet-grid img{width:100%;height:auto}
 
 /* Contact / locations */
 .contact{background:var(--bg-grey);padding-bottom:110px}
@@ -130,6 +137,10 @@ footer{background:#000;color:#fff;padding:60px 0 0}
 .slider{position:relative;aspect-ratio:445/565}
 .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .slider img.on{opacity:1}
+.slider .dots{position:absolute;left:0;right:0;bottom:14px;z-index:2;display:flex;justify-content:center;gap:2px}
+.slider .dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.slider .dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.45);transition:width .3s,background .3s}
+.slider .dots button.on::before{width:22px;background:#fff}
 /* Message form */
 .message{padding:90px 0 110px}
 .msgform{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -263,7 +274,7 @@ header.scrolled .nav .logo img{height:54px}
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#welcome"><img src="img/logo-header.png" alt="Bong-O-Rosh, Pure Bengal"></a>
+    <a class="logo" href="#welcome"><img src="img/logo.png" alt="Bong-O-Rosh, Pure Bengal"></a>
     <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
     <ul>
       <li><a href="#welcome" class="active">Welcome</a></li>
@@ -341,13 +352,21 @@ header.scrolled .nav .logo img{height:54px}
       <p>Totto are the famous wedding gifts that a Bengali family presents to its future family as a token of love. Bong-O-Rosh proudly partners in the celebrations of the Happy Couple. Our dedicated team curates and creates the best of sweet delights with the same flavour and taste that our traditional Bengali culture offers. Please drop a message mentioning &ldquo;Totto&rdquo;, and we shall get back to you very soon.</p>
       <a class="btn" href="#message" data-topic="Totto">Call to Action</a>
     </div>
-    <div class="media shape-br slider"><img src="img/totto-2.jpg" alt="Fish and shell shaped sandesh for a wedding Totto" class="on"><img src="img/totto.jpg" alt="Bengali sweets arranged for a wedding Totto"></div>
+    <div class="media shape-br slider">
+      <img src="img/totto-1.jpg" alt="Bengali wedding cake with bride and groom figures" class="on">
+      <img src="img/totto-2.jpg" alt="Fish and shell shaped sandesh with diyas" loading="lazy">
+      <img src="img/totto-3.jpg" alt="Shell shaped sandesh on betel leaves with diyas" loading="lazy">
+      <img src="img/totto-4.jpg" alt="Plate of round sandesh with marigolds" loading="lazy">
+      <img src="img/totto-5.jpg" alt="Kesar rabri in clay kulhads" loading="lazy">
+      <img src="img/totto-6.jpg" alt="Kheer in clay bowls with rose petals and nuts" loading="lazy">
+      <div class="dots"></div>
+    </div>
   </div>
 </section>
 
 <section id="message" class="message">
   <div class="container">
-    <div class="title"><h2>Drop a Message</h2><div class="rule">Orders, Totto and enquiries</div></div>
+    <div class="title"><h2>At Your Service</h2><div class="rule">Tell us a little about yourself</div></div>
     <form id="msgform" class="msgform">
       <input name="name" placeholder="Your Name" required>
       <input name="phone" type="tel" placeholder="Phone Number" required>
@@ -362,9 +381,9 @@ header.scrolled .nav .logo img{height:54px}
   <div class="container">
     <div class="title"><h2>Outlets</h2><div class="rule">The love for sweets of Kolkata</div></div>
     <div class="outlet-grid">
-      <a href="img/outlet-1.png" class="lb"><img src="img/outlet-1.png" alt="Jolkhabar menu card"></a>
-      <a href="img/outlet-2.png" class="lb"><img src="img/outlet-2.png" alt="Chaat menu card"></a>
-      <a href="img/outlet-3.png" class="lb"><img src="img/outlet-3.png" alt="Sweets price list"></a>
+      <a href="img/outlet-1.jpg" class="lb"><img src="img/outlet-1.jpg" alt="Jolkhabar menu card" width="799" height="568" loading="lazy"></a>
+      <a href="img/outlet-2.jpg" class="lb"><img src="img/outlet-2.jpg" alt="Chaat menu card" width="799" height="568" loading="lazy"></a>
+      <a href="img/outlet-3.jpg" class="lb"><img src="img/outlet-3.jpg" alt="Sweets price list" width="799" height="568" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -394,7 +413,7 @@ header.scrolled .nav .logo img{height:54px}
 
 <footer>
   <div class="container foot">
-    <img src="img/logo-footer.png" alt="Bong-O-Rosh, Pure Bengal">
+    <img src="img/logo.png" alt="Bong-O-Rosh, Pure Bengal" loading="lazy">
     <div>
       <h4>Contact Info</h4>
       <p>Mumbai, India<br>Phone: <a href="tel:+919167929664">9167929664</a><br>Mobile: <a href="tel:+919920676864">9920676864</a><br>Email: <a href="mailto:connect@bongorosh.com">connect@bongorosh.com</a></p>
@@ -444,7 +463,7 @@ if(!reduce){
 }
 
 document.getElementById('dishes').innerHTML=dishes.map(([n,img,d])=>
-  `<article class="dish"><img src="img/${img}.png" alt="${n}"><div><h3>${n}</h3><div class="divider"><i></i></div><p>${d}</p></div></article>`).join('');
+  `<article class="dish"><img src="img/${img}.jpg" alt="${n}" width="369" height="244" loading="lazy"><div><h3>${n}</h3><div class="divider"><i></i></div><p>${d}</p></div></article>`).join('');
 
 const burger=document.querySelector('.burger'),menu=document.querySelector('.nav ul');
 const setMenu=open=>{menu.classList.toggle('open',open);burger.classList.toggle('open',open);};
@@ -499,9 +518,12 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame((
 addEventListener('resize',onScroll);
 onScroll();
 
-// Totto slider
-const slides=document.querySelectorAll('.slider img');let si=0;
-setInterval(()=>{slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on');},4500);
+// Totto slider: changes every 4.5s; the dots jump to a photo and restart the timer
+const slides=[...document.querySelectorAll('.slider img')],dotsBox=document.querySelector('.slider .dots');let si=0,timer;
+const dots=slides.map((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show photo '+(i+1));b.onclick=()=>{showSlide(i);startSlides();};dotsBox.append(b);return b;});
+function showSlide(i){slides[si].classList.remove('on');dots[si].classList.remove('on');si=i;slides[si].classList.add('on');dots[si].classList.add('on');}
+function startSlides(){clearInterval(timer);timer=setInterval(()=>showSlide((si+1)%slides.length),4500);}
+dots[0].classList.add('on');startSlides();
 // Call to Action -> message box with Totto prefilled
 document.querySelector('[data-topic]').addEventListener('click',()=>{
   const t=document.querySelector('#msgform textarea');
