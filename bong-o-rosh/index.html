@@ -344,7 +344,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const v=document.createElement('iframe');
   v.className='hero-video';v.title='Bong-O-Rosh background video';v.tabIndex=-1;v.setAttribute('aria-hidden','true');
   v.allow='autoplay; fullscreen; picture-in-picture';v.referrerPolicy='strict-origin-when-cross-origin';
-  v.src='https://player.vimeo.com/video/281224330?h=1c9409d415&background=1&autoplay=1&loop=1&muted=1&dnt=1';
+  // background=1 needs a paid Vimeo plan on the uploader's side; the other flags keep the banner clean without it.
+  v.src='https://player.vimeo.com/video/281224330?h=1c9409d415&background=1&autoplay=1&loop=1&muted=1&autopause=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1';
   document.querySelector('.hero').prepend(v);
   const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';
   s.onload=()=>{const p=new Vimeo.Player(v);const show=()=>{v.classList.add('on');p.off('timeupdate',show);};p.on('timeupdate',show);};
