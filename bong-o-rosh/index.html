@@ -45,9 +45,12 @@ header{position:sticky;top:0;z-index:50;background:var(--maroon);box-shadow:0 2p
 .divider i{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #e8c99c,inset 0 0 0 5px var(--gold)}
 
 /* Hero */
-.hero{position:relative;height:min(78vh,640px);background:url(img/hero.jpg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08)}
-.hero-inner{position:relative;width:min(760px,90%)}
+.hero{--hh:min(78vh,640px);position:relative;height:var(--hh);overflow:hidden;isolation:isolate;background:url(img/hero.jpg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08);z-index:1}
+.hero-inner{position:relative;z-index:2;width:min(760px,90%)}
+/* Background video: sized like background-size:cover for a 16:9 video; hidden until it starts playing */
+.hero-video{position:absolute;top:50%;left:50%;width:max(100vw,calc(var(--hh)*16/9));height:max(var(--hh),56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.hero-video.on{opacity:1}
 .hero h1{color:var(--red);font-size:clamp(36px,5.5vw,60px);font-weight:700;text-shadow:0 2px 12px rgba(255,255,255,.35)}
 .hero .rule{display:flex;align-items:center;gap:12px;margin-top:22px;color:#111;font-size:15px}
 .hero .rule::before,.hero .rule::after{content:"";flex:1;height:1px;background:var(--red)}
@@ -335,6 +338,19 @@ const dishes=[
   ["Kheer Chamcham","kheer-chamcham","The Kheer Chamcham, prepared from flat elliptical cheese balls sweetened with sugar, topped with a layer of mawa, garnished with pistachio and saffron, with rabadee (semi-liquid thickened milk) poured on it, is a scrumptious sweet dish."],
   ["Shingara","shingara","The Bengali Shingara is all about potatoes, cauliflower and peanuts inside a spicy conical pastry, which will enhance your appetite with its exquisite taste."]
 ];
+// Banner background video (Vimeo, muted, looping). The photo shows until the video is actually playing,
+// and stays if the video cannot load or the visitor prefers reduced motion.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const v=document.createElement('iframe');
+  v.className='hero-video';v.title='Bong-O-Rosh background video';v.tabIndex=-1;v.setAttribute('aria-hidden','true');
+  v.allow='autoplay; fullscreen; picture-in-picture';v.referrerPolicy='strict-origin-when-cross-origin';
+  v.src='https://player.vimeo.com/video/281224330?h=1c9409d415&background=1&autoplay=1&loop=1&muted=1&dnt=1';
+  document.querySelector('.hero').prepend(v);
+  const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';
+  s.onload=()=>{const p=new Vimeo.Player(v);const show=()=>{v.classList.add('on');p.off('timeupdate',show);};p.on('timeupdate',show);};
+  document.head.append(s);
+}
+
 document.getElementById('dishes').innerHTML=dishes.map(([n,img,d])=>
   `<article class="dish"><img src="img/${img}.png" alt="${n}"><div><h3>${n}</h3><div class="divider"><i></i></div><p>${d}</p></div></article>`).join('');
 
